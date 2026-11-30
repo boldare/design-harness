@@ -52,7 +52,7 @@ The foundations of a system that has no `figma/library.json` yet: right after th
    - `Dimensions`: one mode, `Value`. Spacing, radius, size, stroke and opacity (0-100, see "Pitfalls"). Duration and layer are code only.
 
    Scopes by role: surfaces `FRAME_FILL`, `SHAPE_FILL`; text `TEXT_FILL`; borders and focus rings `STROKE_COLOR` (plus `EFFECT_COLOR` when a shadow draws the ring); marks and icons `SHAPE_FILL`, `STROKE_COLOR`; spacing `GAP` (and `EFFECT_FLOAT` for an offset a shadow uses); radius `CORNER_RADIUS`; size `WIDTH_HEIGHT`; stroke `STROKE_FLOAT`; opacity `OPACITY`. A token with two roles gets both.
-2. Text styles `<group>/<style>` from `type.groups`: `letterSpacing` in `em` becomes `PERCENT` times 100, `textTransform: uppercase` becomes `textCase: UPPER`, and the description is the usage note. Effect styles `Shadow/<name>` from `shadow`, parsed from the CSS value; a shadow colour with its own alpha stays a value, because binding it to an opaque variable drops the alpha. Load each font first; a font the file cannot load is an open point, not a substitute.
+2. Text styles `<group>/<style>` from `type.groups`: `letterSpacing` in `em` becomes `PERCENT` times 100, `textTransform: uppercase` becomes `textCase: UPPER`, and the description is the usage note. Effect styles `Shadow/<name>` from `shadow`, parsed from the CSS value; a shadow colour with its own alpha stays a value, because binding it to an opaque variable drops the alpha. Load each font first; a font the file cannot load is an open point, not a substitute, or a local font ("A font only the designer's computer has").
 3. Pages: rename the file's first page to `Foundations`, then add `Components` and, when the manifest has `frame`, `Screens`. The Foundations page is drawn from the variables and styles, nothing typed by hand: per theme side by side, the semantic colours with their primitive, value and usage note; the primitives; one specimen per text style; the spacing, radius and size scales; the strokes, the focus ring and the disabled opacity; one sample per shadow. Its own layout (swatch size, bar thickness, gaps) takes space and size tokens, and its bars a semantic colour such as `text.secondary`, never a primitive.
 4. `figma/library.json`, the shape every adapter reads:
 
@@ -90,6 +90,12 @@ Check: screenshot the Foundations page in every theme, and compare `counts` with
 - Variant names `Axis=value, Axis=value`, axes and values exactly as in the spec's states table.
 - Combine with `figma.combineAsVariants`, then give the set a wrapping auto-layout (gaps `space.6` / `space.8`, padding `space.8`, fill `surface.page`), put it in its own section inside the section of its group and set the set's description to the spec's first sentence plus `Spec: components/<Name>/README.md`.
 - Text and booleans that screens change become component properties (`Label`, `Description`).
+
+## A font only the designer's computer has
+The MCP loads the fonts the file can reach: Google fonts and the organisation's shared fonts. A brand font installed only on the designer's computer (a Figma plan without shared fonts) does not load, and the MCP lays its text out with a fallback. The file keeps that layout until a computer with the font opens the text again. Do not substitute the font:
+1. Text styles: the designer creates them in the Figma desktop app, with the names and values of the tokens file, or you create them on a font the file can load and the designer changes their family to the brand font. Ask which, and record the font in `figmaNotes` of `figma/library.json`, so later sessions know.
+2. Every text takes one of the system's text styles (`setTextStyleIdAsync`). Never set `fontName` on a node.
+3. After a session that added or changed text, the report's Open line asks the designer to run "design-harness: relayout text" in the desktop app (Plugins → Development). It lays every text out again with the font, so everyone who opens the file, in the browser and in Dev Mode too, sees the brand font. The designer imports it once: Plugins → Development → Import plugin from manifest → `node_modules/@boldare/design-harness/adapters/figma/relayout-text/manifest.json` in the system's folder. The path stays the same across updates.
 
 ## Pitfalls already met
 - Opacity variables are 0-100 in Figma (55 = 0.55).
