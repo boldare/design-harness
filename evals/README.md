@@ -146,3 +146,7 @@ The first wave of designers asked for an audit of a Figma source before the foun
 ## A font only the designer's computer has, 30.11.2026
 
 A designer on a Figma plan without shared fonts found that text Claude writes through the MCP shows a fallback until she clicks each text in the desktop app, where the brand font is installed. The Plugin API documents it: text with a missing font is not laid out again until a computer with the font opens it. The package now has a development plugin, "design-harness: relayout text", that lays every text of the file out again on the designer's computer, and the Figma adapter says when the report asks for it. No case reaches Figma, so the evals were not run; the plugin passes `node --check` and is to be tried in the desktop app on a copy of a real file.
+
+## A cover in the Figma library, 08.12.2026
+
+Asked by the guild: the Figma file should be recognisable in the file browser. The Figma adapter now starts the library with a `Cover` page and a frame set as the file's thumbnail (`figma.setFileThumbnailNodeAsync`, checked to exist in the MCP on the boldare-design library with a read-only call), drawn from the system's variables and text styles, with a status line updated at every Figma step. No case reaches Figma, so the evals were not run; the first try is the next Figma step in boldare-design.

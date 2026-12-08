@@ -5,6 +5,7 @@ The system's Figma file is in `figma/library.json` (`outputs.figma.library` in t
 Use the Figma MCP `use_figma` tool and load the `figma-use` skill before the first call (and `figma-generate-library` for components). Calls are sequential, never parallel.
 
 ## Pages
+- `Cover`: the first page, one frame that is the file's thumbnail ("Cover" below).
 - `Foundations`: overview drawn from variables. Update it when you add a token family.
 - `Components`: one section per group of the components inventory (the Group column of `components/README.md`), named after the group, stacked top to bottom in the order of the table. Inside a group, one section per component, named after it and stacked top to bottom in table order, with the component set inside and the variants in a wrapping auto-layout grid.
 - `Screens`: the same for the screens inventory, one section per group, then one section per screen, with one row per theme (the first theme on top, then a clone with the colour collection set to each other mode).
@@ -53,7 +54,7 @@ The foundations of a system that has no `figma/library.json` yet: right after th
 
    Scopes by role: surfaces `FRAME_FILL`, `SHAPE_FILL`; text `TEXT_FILL`; borders and focus rings `STROKE_COLOR` (plus `EFFECT_COLOR` when a shadow draws the ring); marks and icons `SHAPE_FILL`, `STROKE_COLOR`; spacing `GAP` (and `EFFECT_FLOAT` for an offset a shadow uses); radius `CORNER_RADIUS`; size `WIDTH_HEIGHT`; stroke `STROKE_FLOAT`; opacity `OPACITY`. A token with two roles gets both.
 2. Text styles `<group>/<style>` from `type.groups`: `letterSpacing` in `em` becomes `PERCENT` times 100, `textTransform: uppercase` becomes `textCase: UPPER`, and the description is the usage note. Effect styles `Shadow/<name>` from `shadow`, parsed from the CSS value; a shadow colour with its own alpha stays a value, because binding it to an opaque variable drops the alpha. Load each font first; a font the file cannot load is an open point, not a substitute, or a local font ("A font only the designer's computer has").
-3. Pages: rename the file's first page to `Foundations`, then add `Components` and, when the manifest has `frame`, `Screens`. The Foundations page is drawn from the variables and styles, nothing typed by hand: per theme side by side, the semantic colours with their primitive, value and usage note; the primitives; one specimen per text style; the spacing, radius and size scales; the strokes, the focus ring and the disabled opacity; one sample per shadow. Its own layout (swatch size, bar thickness, gaps) takes space and size tokens, and its bars a semantic colour such as `text.secondary`, never a primitive.
+3. Pages: rename the file's first page to `Foundations`, add `Cover` before it ("Cover" below), then add `Components` and, when the manifest has `frame`, `Screens`. The Foundations page is drawn from the variables and styles, nothing typed by hand: per theme side by side, the semantic colours with their primitive, value and usage note; the primitives; one specimen per text style; the spacing, radius and size scales; the strokes, the focus ring and the disabled opacity; one sample per shadow. Its own layout (swatch size, bar thickness, gaps) takes space and size tokens, and its bars a semantic colour such as `text.secondary`, never a primitive.
 4. `figma/library.json`, the shape every adapter reads:
 
 ```json
@@ -74,6 +75,7 @@ The foundations of a system that has no `figma/library.json` yet: right after th
   "syncedAt": "<YYYY-MM-DD>",
   "counts": { "primitives": 0, "semantic": 0, "dimensions": 0, "textStyles": 0, "effectStyles": 0 },
   "pages": {
+    "Cover": { "pageId": "…", "frameId": "…" },
     "Foundations": { "pageId": "…", "rootFrameId": "…", "url": "…", "note": "…" },
     "Components": { "pageId": "…", "groups": {}, "note": "…" }
   },
@@ -84,7 +86,16 @@ The foundations of a system that has no `figma/library.json` yet: right after th
 
    The plugin API cannot read the file's name, team or project: ask the designer, or leave them `null` and list them under Open. Then add `outputs: { figma: { library: figma/library.json } }` to the manifest, and record the file in the foundations.
 
-Check: screenshot the Foundations page in every theme, and compare `counts` with the tokens file: primitives and semantic colours, the tokens of the Dimensions families, the text styles and the shadows.
+Check: screenshot the cover and the Foundations page in every theme, and compare `counts` with the tokens file: primitives and semantic colours, the tokens of the Dimensions families, the text styles and the shadows.
+
+## Cover
+The file's first page, `Cover`, holds one frame, `Cover`, 1920 × 960: the size of a Figma file thumbnail, the one size on it that is not a token. Set it as the thumbnail with `await figma.setFileThumbnailNodeAsync(frame)`, so the file is recognisable in the file browser. Everything on it comes from the system, as on the Foundations page:
+- Fill `surface.page`, with the colour collection set to the first theme (`setExplicitVariableModeForCollection`). When the foundations name another theme as the brand's own look (a dark brand theme), use that mode.
+- The system's name in its largest text style, and under it one line in a body style: what the system is for, from the opening lines of the foundations, or from the designer.
+- A row of swatches of the semantic colours that carry the look (the action, the accent, the page and the text), bound to their variables, their size and gaps from size and space tokens.
+- At the bottom, a status line in the smallest text style: `Updated <YYYY-MM-DD> · <N> components · <N> screens · design-harness <version>`, the version from `node_modules/@boldare/design-harness/package.json`.
+
+Paddings and gaps take space tokens, and every text one of the system's text styles. Record the page and frame in `figma/library.json` (`pages.Cover`). A library without a `Cover` page gets one at its next Figma step.
 
 ## Components
 - Variant names `Axis=value, Axis=value`, axes and values exactly as in the spec's states table.
@@ -105,7 +116,7 @@ The MCP loads the fonts the file can reach: Google fonts and the organisation's 
 - `resize()` resets sizing modes, so call it before setting `layoutSizing*` or binding width and height.
 
 ## Check
-Screenshot the new section, look at every variant, then check one screen or instance in every other theme. Fix what is clipped, cut off or unbound before reporting. Add the new ids to `figma/library.json`.
+Screenshot the new section, look at every variant, then check one screen or instance in every other theme. Fix what is clipped, cut off or unbound before reporting. Add the new ids to `figma/library.json`, and update the cover's status line: the date and the counts.
 
 Then list the sections of the page and compare them with its inventory table: the same groups, in the same order, and in each group the same names in the same order. A difference fails the gate, and is fixed in Figma, not in the table.
 
