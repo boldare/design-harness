@@ -31,7 +31,7 @@ The skill runs seven steps. A gate closes each one; `human` is where the skill s
 | `frame` | 1. Frame the request | auto | What is added, what is reused, what is missing, in two or three lines |
 | `spec` | 2. Spec | human | The designer approves the spec and any token proposals, unless the request says to go straight through |
 | `tokens` | 3. Tokens | human, only with new tokens | Approved tokens in the tokens file and the foundations, `design-harness tokens` run |
-| `figma` | 4. Figma | auto | A screenshot in both themes; the sections in the order of the inventory (step 1c) |
+| `figma` | 4. Figma | auto | A screenshot in both themes; the component pages and the screen sections in the order of the inventory (step 1c) |
 | `code` | 5. Code | auto | `npm run check` |
 | `states` | 5. Code | auto | `design-harness states`: every state in a spec has a recorded test, and the recorded sidebar follows the inventory |
 | `sync` | 6. Claude Design | auto | The build and the publish |
@@ -174,6 +174,6 @@ After `pnpm install`, the check passes with zero components. The first session b
 ## Not decided here
 
 - Which rules are core and which are Atlas's: step 4.
-- How the figma gate checks the sections of the Components and Screens pages against the inventory: what remains of step 1c.
+- How the figma gate checks the component pages and the sections of the Screens page against the inventory: what remains of step 1c.
 - The release process (versions, changelog, publishing from CI): the owner sets it up.
 - The CI action for a system repository: step 7.

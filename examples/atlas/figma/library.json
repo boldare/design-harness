@@ -37,7 +37,7 @@
       "holds": "space, radius, size, stroke"
     }
   },
-  "syncedAt": "2026-10-22",
+  "syncedAt": "2026-12-18",
   "counts": {
     "primitives": 24,
     "semantic": 14,
@@ -52,56 +52,59 @@
       "url": "https://www.figma.com/design/XHhJ2l7C09Si5uQu3EBmUH?node-id=3-2",
       "note": "Overview drawn from the variables and styles, Light and Dark side by side. Nothing on it is typed by hand."
     },
-    "Components": {
+    "Overview": {
       "pageId": "6:2",
-      "overviewFrameId": "10:260",
+      "frameId": "10:260",
+      "note": "The same component instances in Light and Dark, side by side. It was on the Components page before each component got its own page."
+    },
+    "Components": {
       "groups": {
         "Icons": {
-          "id": "114:898",
-          "sections": {
-            "Icon": "6:3"
+          "pageId": "127:2",
+          "pages": {
+            "Icon": "127:3"
           }
         },
         "Actions": {
-          "id": "114:899",
-          "sections": {
-            "Button": "7:43",
-            "IconButton": "7:57",
-            "Link": "7:79"
+          "pageId": "127:4",
+          "pages": {
+            "Button": "127:5",
+            "IconButton": "127:6",
+            "Link": "127:7"
           }
         },
         "Inputs": {
-          "id": "114:900",
-          "sections": {
-            "TextField": "8:163",
-            "Select": "9:129"
+          "pageId": "127:8",
+          "pages": {
+            "TextField": "127:9",
+            "Select": "127:10"
           }
         },
         "Selection": {
-          "id": "114:901",
-          "sections": {
-            "Checkbox": "10:163",
-            "Radio": "10:201",
-            "Switch": "10:239",
-            "Slider": "34:221"
+          "pageId": "127:11",
+          "pages": {
+            "Checkbox": "127:12",
+            "Radio": "127:13",
+            "Switch": "127:14",
+            "Slider": "127:15"
           }
         },
         "Feedback": {
-          "id": "114:902",
-          "sections": {
-            "Alert": "10:248",
-            "StatusMark": "13:205"
+          "pageId": "127:16",
+          "pages": {
+            "Alert": "127:17",
+            "StatusMark": "127:18"
           }
         },
         "Identity": {
-          "id": "114:903",
-          "sections": {
-            "AccountCard": "10:255",
-            "Logo": "13:204"
+          "pageId": "127:19",
+          "pages": {
+            "AccountCard": "127:20",
+            "Logo": "127:21"
           }
         }
       },
-      "note": "One section per group of components/README.md, top to bottom in table order, each holding one section per component in table order. The Overview frame, right of the groups, shows the same instances in Light and Dark."
+      "note": "One page per component, after a label page per group of components/README.md (——— <Group> ———), in table order. Each page holds one frame: the header from the spec, the component set laid out by state with a label on every row and column, and the notes on what each value changes."
     },
     "Screens": {
       "pageId": "14:2",
@@ -133,42 +136,48 @@
         "alert-circle": "6:29",
         "spinner": "6:34"
       },
-      "axes": "separate components, swapped with INSTANCE_SWAP"
+      "axes": "separate components, swapped with INSTANCE_SWAP",
+      "frameId": "132:159"
     },
     "Button": {
       "setId": "7:42",
       "axes": "Variant (primary, quiet) x State (default, focus, disabled, loading)",
       "properties": [
         "Label"
-      ]
+      ],
+      "frameId": "129:255"
     },
     "IconButton": {
       "setId": "7:56",
       "axes": "State (default, focus, disabled)",
       "properties": [
         "Icon"
-      ]
+      ],
+      "frameId": "129:289"
     },
     "Link": {
       "setId": "7:78",
       "axes": "Tone (accent, strong, subtle) x Size (body, sm) x State (default, focus); strong exists only at body size",
       "properties": [
         "Label"
-      ]
+      ],
+      "frameId": "128:210"
     },
     "TextField": {
       "setId": "8:162",
       "axes": "Type (text, password) x State (empty, filled, focus, error, disabled)",
       "properties": [
         "Label action"
-      ]
+      ],
+      "frameId": "130:202"
     },
     "Select": {
       "setId": "9:128",
       "axes": "State (empty, filled, focus, open, error, disabled)",
       "buildingBlocks": {
         "Select/Option": "9:41"
-      }
+      },
+      "frameId": "130:240"
     },
     "Checkbox": {
       "setId": "10:162",
@@ -176,7 +185,8 @@
       "properties": [
         "Label",
         "Description"
-      ]
+      ],
+      "frameId": "130:279"
     },
     "Radio": {
       "setId": "10:200",
@@ -184,7 +194,8 @@
       "properties": [
         "Label",
         "Description"
-      ]
+      ],
+      "frameId": "130:313"
     },
     "Switch": {
       "setId": "10:238",
@@ -192,7 +203,8 @@
       "properties": [
         "Label",
         "Description"
-      ]
+      ],
+      "frameId": "130:343"
     },
     "Slider": {
       "setId": "34:220",
@@ -200,7 +212,8 @@
       "properties": [
         "Label",
         "Value"
-      ]
+      ],
+      "frameId": "130:373"
     },
     "Alert": {
       "id": "10:240",
@@ -208,7 +221,8 @@
         "Title",
         "Description",
         "Show description"
-      ]
+      ],
+      "frameId": "132:177"
     },
     "AccountCard": {
       "id": "10:249",
@@ -216,16 +230,19 @@
         "Name",
         "Email",
         "Initials"
-      ]
+      ],
+      "frameId": "132:187"
     },
     "Logo": {
       "id": "13:197",
       "properties": [
         "Wordmark"
-      ]
+      ],
+      "frameId": "132:192"
     },
     "StatusMark": {
-      "id": "13:201"
+      "id": "13:201",
+      "frameId": "132:182"
     }
   },
   "figmaNotes": [
