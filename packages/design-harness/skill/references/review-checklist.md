@@ -24,7 +24,7 @@ Reused:      <existing components used, with the variants>
 New:         <new components or screens, with their spec paths>
 Tokens used: <list>
 New tokens:  <name = value, reason>  (or "none")
-States:      <list, and where they can be seen: Figma section, test file>
+States:      <list, and where they can be seen: Figma page, test file>
 Checks:      lint:tokens <pass/fail>, typecheck <pass/fail>, test <pass/fail>, check-states <pass/fail>, themes <checked>
 Spec fixes:  <anything the spec did not say and now does>  (or "none")
 Preview:     <http://localhost:6006, running, and where in it: the component, the screen or Foundations>  (or "npm run dev, then http://localhost:6006")
