@@ -63,7 +63,7 @@ Show the spec and any token proposals and wait for the designer's go-ahead, unle
 Add approved tokens to the tokens file with usage notes, record them in the foundations, run `npm run tokens`, and create the matching Figma variables (`node_modules/@boldare/design-harness/adapters/figma/figma.md`, "Variables").
 
 ### 4. Figma (`figma`)
-Build the component or screen in the system's Figma file following `node_modules/@boldare/design-harness/adapters/figma/figma.md`: every fill, stroke, padding, gap, radius, size and opacity bound to a variable, every text on one of the system's text styles, every state from the spec as a variant, the section in its group at its place in the inventory table, and a screenshot to check it in every theme.
+Build the component or screen in the system's Figma file following `node_modules/@boldare/design-harness/adapters/figma/figma.md`: every fill, stroke, padding, gap, radius, size and opacity bound to a variable, every text on one of the system's text styles, every state from the spec as a variant, the component on its own page in its group (a screen in the section of its group), at its place in the inventory table, its states laid out with a label on every row and column, and a screenshot to check it in every theme.
 
 ### 5. Code (`code`, `states`)
 Implement in `src/` (`paths.src`) following `node_modules/@boldare/design-harness/adapters/react/code.md`: the component or screen, a test for every state (the tests are the stories), and the checks passing: `npm run check` (lint:tokens, typecheck, test, check-states) closes `code`, and `check-states` closes `states`.
