@@ -37,7 +37,7 @@
       "holds": "space, radius, size, stroke"
     }
   },
-  "syncedAt": "2026-12-18",
+  "syncedAt": "2026-12-21",
   "counts": {
     "primitives": 24,
     "semantic": 14,
@@ -249,6 +249,7 @@
     "Opacity variables use a 0-100 scale in Figma: opacity.disabled is 55 there and 0.55 in tokens.json and code.",
     "A spread shadow (shadow.focus, shadow.danger-halo) only renders on a frame that clips its content, and it is cut off by any clipping parent. Focused frames clip, their parents do not.",
     "Frames with no fill cast no shadow, so focus variants of quiet Button, IconButton and Link use a surface.page fill, which looks the same as no fill on the page.",
-    "Icons: vectors are bound to text.primary in the main component and overridden per instance with the colour token of their context."
+    "Icons: vectors are bound to text.primary in the main component and overridden per instance with the colour token of their context.",
+    "_Docs/code is the library's own text style, not one of the system's: Geist Mono (type.families.mono) at the size of Text/body-sm, for the names on the component pages (axes, values, tokens, paths). The underscore keeps it out of the published library, and counts.textStyles leaves it out."
   ]
 }

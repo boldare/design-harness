@@ -88,7 +88,7 @@ The foundations of a system that has no `figma/library.json` yet: right after th
 
    The plugin API cannot read the file's name, team or project: ask the designer, or leave them `null` and list them under Open. Then add `outputs: { figma: { library: figma/library.json } }` to the manifest, and record the file in the foundations.
 
-Check: screenshot the cover and the Foundations page in every theme, and compare `counts` with the tokens file: primitives and semantic colours, the tokens of the Dimensions families, the text styles and the shadows.
+Check: screenshot the cover and the Foundations page in every theme, and compare `counts` with the tokens file: primitives and semantic colours, the tokens of the Dimensions families, the text styles (without `_Docs/code`) and the shadows.
 
 ## Cover
 The file's first page, `Cover`, holds one frame, `Cover`, 1920 × 960: the size of a Figma file thumbnail, the one size on it that is not a token. Set it as the thumbnail with `await figma.setFileThumbnailNodeAsync(frame)`, so the file is recognisable in the file browser. Everything on it comes from the system, as on the Foundations page:
@@ -105,31 +105,50 @@ Paddings and gaps take space tokens, and every text one of the system's text sty
 - Text and booleans that screens change become component properties (`Label`, `Description`).
 
 ## A component's page
-The page holds one frame, named after the component, at the page's origin: a vertical auto-layout (`al`), padding and gap `space.8`, fill `surface.page`. Top to bottom:
-1. The header, gap `space.2`: the name in a heading style, the spec's first sentence in a body style (`text.primary`), and `Spec: components/<Name>/README.md` in a small body style (`text.secondary`).
-2. The states: the component set, with a label on every row and column, laid out by `statesMatrix` below: the axis names in the smallest style, the values in a label style. The columns are the values of the last axis in the spec's heading ("Variants and states (Figma: Variant × State)"), usually State. The rows are the combinations of the other axes, the first one outermost; an outer axis labels its block of rows beside a bracket. Every axis keeps the spec's order of values. A combination the spec rules out is not a row (in Atlas, a `strong` Link exists only at body size), and a cell with no variant stays empty. Each variant sits at the top of its cell, and a row's label is level with the row's shortest variant, so that a taller variant (an open menu, a message under the field) hangs below its row.
-3. The notes, gap `space.6`, one block per axis, gap `space.2`: the axis name in the smallest style, then a line for every value the spec describes, aligned on the baseline: the value in a label style (`text.primary`) and what it changes, in the spec's words and by token, in a small body style (`text.secondary`), such as `focus` and "+ shadow.focus on the container". A value the spec does not describe, such as `default`, gets no line.
+The page holds one frame, named after the component, at the page's origin: a vertical auto-layout (`al`), padding and gap `space.8`, fill `surface.page`. A divider separates its parts: a line as wide as the frame, as thick as `stroke.default`, in the system's divider colour (the border token whose usage note names dividers, in Atlas `border.subtle`). Top to bottom:
+1. The header, gap `space.2`: the name in a heading style, the spec's first sentence in a body style (`text.primary`), and "Spec: `components/<Name>/README.md`" in a small body style (`text.secondary`).
+2. The states: the component set, with a label on every row and column, laid out by `statesMatrix` below, the axis names in `text.primary` and the values in `text.secondary`. The columns are the values of the last axis in the spec's heading ("Variants and states (Figma: Variant × State)"), usually State. The rows are the combinations of the other axes, the first one outermost; an outer axis labels its block of rows beside a bracket. Every axis keeps the spec's order of values. A combination the spec rules out is not a row (in Atlas, a `strong` Link exists only at body size), and a cell with no variant stays empty. Each variant sits at the top of its cell, and a row's label is level with the row's shortest variant, so that a taller variant (an open menu, a message under the field) hangs below its row.
+3. The notes: a table with a row for every value the spec describes, a block of rows per axis (gap `space.4` between blocks, `space.2` between rows). A row holds the variant property as Figma names it (`State=focus`, `text.primary`), then what it changes, in the spec's words with its backticks, in a small body style (`text.secondary`): "+ `shadow.focus` on the track". The rows are aligned on the baseline, and the first column is as wide as its widest entry, so that the descriptions line up. A value the spec does not describe, such as `default`, gets no row.
 4. The building blocks, if the component has any (in Atlas, `Select/Option`): each under its name in a strong body style, laid out by `statesMatrix` as well.
 
-A component with no axes stands alone under the header, with no labels. Components kept separate (icons, swapped with INSTANCE_SWAP) stand in a wrapping auto-layout grid, gap `space.6`, each above its name in a small body style. The spec path, the values and the icon names are names someone types, so they take styles that keep their case, never one that sets capitals. Lay the states out again whenever a variant is added, removed or changes size: `statesMatrix` replaces the labels it made before.
+A component with no axes stands alone under the header, with no labels. Components kept separate (icons, swapped with INSTANCE_SWAP) stand in a wrapping auto-layout grid, gap `space.6`, each above its name. Lay the states out again whenever a variant is added, removed or changes size: `statesMatrix` replaces the labels it made before. A page built again keeps its component set, in its `States` frame, and replaces everything else on it.
+
+Names that someone types or that code reads are set in mono, so that they read as exact values: the axes, the values and the variant properties, the tokens and styles in the notes, the icon names and the spec path. Inside a sentence the spec's backticks mark them, and `doc` sets them. The mono is `_Docs/code`, the library's one text style of its own, made by `docsStyle` with the first component page: the tokens' mono family (`type.families.mono`; without one, JetBrains Mono, recorded in `figmaNotes`) at the size, line height and letter spacing of the small body style. The underscore keeps it out of the published library, and the count of text styles leaves it out.
 
 ```js
+// The library's mono style, made once. mono: the tokens' mono family; small: the small body style.
+async function docsStyle(mono, small) {
+  let s = TSs.find(x => x.name === '_Docs/code'); if (s) return s;
+  const base = TS(small), font = { family: mono, style: 'Regular' }; await figma.loadFontAsync(font);
+  s = figma.createTextStyle(); s.name = '_Docs/code'; s.fontName = font;
+  s.fontSize = base.fontSize; s.lineHeight = base.lineHeight; s.letterSpacing = base.letterSpacing;
+  s.description = 'Names in the documentation of the components: values, tokens, paths. Not one of the system\'s styles.';
+  TSs.push(s); return s;
+}
+// Text whose `backticked` parts are set in _Docs/code.
+async function doc(parent, chars, style, color, name) {
+  const parts = chars.split('`'), t = await text(parent, parts.join(''), style, color, name);
+  let at = 0; for (const [i, p] of parts.entries()) { if (i % 2 && p) await t.setRangeTextStyleIdAsync(at, at + p.length, TS('_Docs/code').id); at += p.length; }
+  return t;
+}
+// A divider between the parts of the page. color: the system's divider colour (in Atlas border.subtle).
+const divider = (parent, color) => { const r = figma.createRectangle(); r.name = 'Divider'; parent.appendChild(r); r.layoutSizingHorizontal = 'FILL'; r.setBoundVariable('height', V('stroke.default')); fill(r, color); return r; };
+
 // axes: the spec's axes in its order, the columns last, each with its values in order:
 //   [{ name: 'Variant', values: ['primary', 'quiet'] }, { name: 'State', values: ['default', 'focus', 'disabled', 'loading'] }]
-// styles: the system's text styles for the axis names and the values ({ name: 'Text/caption', value: 'Text/label' }).
 // parent: the page's frame, holding the header.
-async function statesMatrix(set, axes, styles, parent) {
+async function statesMatrix(set, axes, parent) {
   const num = n => Object.values(V(n).valuesByMode)[0];
   const gap = num('space.6'), pad = num('space.4'), near = num('space.4'), line = num('space.2');
   let m = set.parent;
   if (m.type === 'FRAME' && m.name === 'States') m.children.filter(n => n.id !== set.id).forEach(n => n.remove());
   else { m = figma.createFrame(); m.name = 'States'; m.fills = []; m.clipsContent = false; parent.appendChild(m); m.appendChild(set); }
-  const T = async (s, style) => text(m, s, style || styles.value, 'text.secondary');
+  const T = async (s, color) => text(m, s, '_Docs/code', color || 'text.secondary');
   const cols = axes[axes.length - 1], outer = axes.slice(0, -1), vp = v => v.variantProperties;
   const inRow = (v, c) => outer.every((a, i) => vp(v)[a.name] === c[i]);
   const rows = outer.reduce((acc, a) => acc.flatMap(c => a.values.map(x => [...c, x])), [[]]).filter(c => set.children.some(v => inRow(v, c)));
   const cell = (c, x) => set.children.find(v => inRow(v, c) && vp(v)[cols.name] === x);
-  const title = await T(cols.name, styles.name), heads = [];
+  const title = await T(cols.name, 'text.primary'), heads = [];
   for (const x of cols.values) heads.push(await T(x));
   const h = Math.max(title.height, heads[0].height), top = 2 * h + line + near;
   const colW = cols.values.map((x, k) => Math.max(heads[k].width, ...rows.map(c => cell(c, x)?.width || 0)));
@@ -144,7 +163,7 @@ async function statesMatrix(set, axes, styles, parent) {
   for (const [i, a] of outer.entries()) {
     const blocks = [];
     rows.forEach((c, r) => { const k = c.slice(0, i + 1).join('|'), b = blocks.at(-1); if (b && b.k === k) b.r1 = r; else blocks.push({ k, v: c[i], r0: r, r1: r }); });
-    const name = await T(a.name, styles.name);
+    const name = await T(a.name, 'text.primary');
     for (const b of blocks) { b.t = await T(b.v); b.y0 = top + rowY[b.r0]; b.y1 = top + rowY[b.r1] + (i === outer.length - 1 ? rowLow : rowH)[b.r1]; }
     const w = Math.max(name.width, ...blocks.map(b => b.t.width));
     name.x = x + w - name.width; name.y = h + line;
