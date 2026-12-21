@@ -1,5 +1,13 @@
 # @boldare/design-harness
 
+## 0.2.6
+
+### Patch Changes
+
+- [#43](https://github.com/boldare/design-harness/pull/43) [`faab466`](https://github.com/boldare/design-harness/commit/faab466ea7e1d758c284b16603217437105f17fd) Thanks [@grzehub](https://github.com/grzehub)! - The Figma library gives every component its own page, after a label page for its group (`——— Actions ———`), in the order of the inventory. On the page the component is documented: a header from the spec, the variants laid out as a matrix with a label on every row and column (the states as columns, the other axes as rows, an outer axis beside a bracket), and a table of what each value changes (`State=focus`, + `shadow.focus` on the track), inside a border, with dividers between the parts in the same colour. Names that someone types or that code reads (axes, values, tokens, the spec path) are set in mono, in `_Docs/code`, the library's one style of its own, made from the tokens' mono family and kept out of the published library. A library still on one `Components` page moves to the new layout at its next Figma step, once the designer agrees; the component sets are moved, not rebuilt, so instances keep their links.
+
+- [#40](https://github.com/boldare/design-harness/pull/40) [`79be99f`](https://github.com/boldare/design-harness/commit/79be99fd3d374f76baaaf4b0bdd6ea2db5698250) Thanks [@grzehub](https://github.com/grzehub)! - The Figma library gets a cover: a `Cover` page first in the file, with one 1920 × 960 frame set as the file's thumbnail, drawn from the system's variables and text styles (the name, what the system is for, the colours that carry the look, and a status line with the date, the counts and the harness version). The status line is updated at every Figma step, and a library without a cover gets one at its next Figma step.
+
 ## 0.2.5
 
 ### Patch Changes
